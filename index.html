@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEALAYER | 좋은 한 끼는 속부터.</title>
+  <style>
+/* DAY 43: layout and styling study, provisional visual treatment. */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --paper: #fffdf8;
+  --cream: #f4efe3;
+  --ink: #243326;
+  --muted: #4e594e;
+  --line: #d4d8ce;
+  --green: #354c38;
+  --accent: #e9e1cf;
+}
+body {
+  margin: 0;
+  font-family: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.3; letter-spacing: -0.035em; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid #92621a; outline-offset: 5px; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.header-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.brand { font-size: 23px; font-weight: 800; letter-spacing: -0.055em; text-decoration: none; }
+.brand-ko { font-size: 12px; letter-spacing: 0; margin-left: 5px; font-weight: 500; }
+.nav-list { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px 24px; list-style: none; padding: 0; }
+.nav-list a { font-size: 14px; font-weight: 600; text-decoration: none; }
+.nav-list a:hover { text-decoration: underline; }
+.hero { background: var(--cream); border-bottom: 1px solid var(--line); }
+.hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 68px; padding-bottom: 68px; }
+.eyebrow, .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--green); }
+.concept { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+h1 { font-size: 52px; max-width: 720px; font-weight: 800; }
+.slogan { font-size: 23px; font-weight: 700; }
+.hero-description { max-width: 640px; color: var(--muted); }
+.prototype-note { max-width: 650px; font-size: 13px; color: var(--muted); }
+.cta-row { margin-top: 8px; }
+.primary-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; background: var(--green); color: #fff; text-decoration: none; font-weight: 700; border-radius: 4px; }
+.primary-cta:hover { background: #263c2b; }
+.menu-section, .values-section { padding: 56px 0; }
+.section-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 24px; }
+.section-heading p:not(.section-kicker) { color: var(--muted); max-width: 720px; }
+h2 { font-size: 32px; font-weight: 750; }
+.menu-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.menu-intro { flex: 1 1 34%; min-width: 0; padding: 24px; background: var(--cream); border-radius: 4px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.sample-label { display: inline-block; padding: 4px 9px; font-size: 12px; font-weight: 700; background: var(--accent); border-radius: 3px; }
+.menu-intro h3 { font-size: 26px; }
+.menu-intro p:not(.sample-label) { color: var(--muted); }
+.menu-info { flex: 1 1 66%; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.ingredient-list, .meal-details { padding: 0; list-style: none; }
+.ingredient-list { display: flex; flex-direction: column; gap: 6px; }
+.ingredient-list li, .meal-details li { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ingredient-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.ingredient-list span, .meal-details span { font-size: 13px; color: var(--muted); }
+.ingredient-list strong, .meal-details strong { font-size: 14px; font-weight: 650; text-align: right; }
+.meal-details { display: flex; flex-direction: column; gap: 7px; background: var(--cream); padding: 16px; border-radius: 4px; }
+.meal-details strong { flex-shrink: 0; }
+.menu-note { color: var(--muted); font-size: 13px; }
+.values-section { background: #eef0e9; border-top: 1px solid var(--line); }
+.values-list { display: flex; flex-direction: row; align-items: stretch; gap: 16px; }
+.value-card { flex: 1 1 0; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.value-card h3 { font-size: 19px; }
+.value-card p { font-size: 14px; color: var(--muted); }
+.site-footer { background: var(--green); color: #fff; }
+.footer-inner { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px 24px; padding-top: 26px; padding-bottom: 26px; }
+.footer-brand { font-weight: 700; margin-bottom: 6px; }
+.site-footer p:not(.footer-brand) { font-size: 13px; }
+/* DAY 44: one explicit narrow-width media rule. */
+@media (max-width: 600px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .nav-list { gap: 10px 20px; }
+  .hero-inner { padding-top: 44px; padding-bottom: 44px; gap: 14px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 27px; }
+  .slogan { font-size: 20px; }
+  .menu-section, .values-section { padding: 40px 0; }
+  .menu-card { flex-direction: column; gap: 16px; padding: 16px; }
+  .menu-intro { flex: 0 1 auto; padding: 18px; }
+  .menu-info { flex: 0 1 auto; }
+  .values-list { flex-direction: column; gap: 12px; }
+  .value-card { flex: 0 1 auto; padding: 18px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+  </style>
+</head>
+<body>
+  <header id="top" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">MEALAYER<span class="brand-ko">(밀레이어)</span></a>
+      <nav aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="#menu">메뉴 살펴보기</a></li>
+          <li><a href="#values">브랜드 이야기</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">EVERYDAY SANDWICHES</p>
+        <p class="concept">THE OPEN MEAL</p>
+        <h1 id="hero-title">한 끼의 구성이 보이는 샌드위치.</h1>
+        <p class="slogan">좋은 한 끼는 속부터.</p>
+        <p class="hero-description">빵과 속재료의 맛을 함께 생각했어요. 메뉴별 재료와 제공량, 가격을 비교하고 오늘의 한 끼를 골라보세요.</p>
+        <p class="prototype-note">가상 브랜드의 기획용 화면입니다. 현재 메뉴 정보는 예시이며 제공량과 가격은 미정입니다.</p>
+        <p class="cta-row"><a class="primary-cta" id="hero-cta" href="#menu">메뉴 살펴보기 →</a></p>
+      </div>
+    </section>
+    <section id="menu" class="menu-section" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">MENU</p>
+          <h2 id="menu-title">메뉴 살펴보기</h2>
+          <p>맛과 재료, 제공량과 가격, 필요한 경우 함께 구성할 음료와 사이드를 확인하는 메뉴 정보의 예시입니다.</p>
+        </div>
+        <article class="menu-card" aria-labelledby="example-title">
+          <div class="menu-intro">
+            <p class="sample-label">기획용 가상 메뉴</p>
+            <h3 id="example-title">로스트 치킨 샌드위치</h3>
+            <p>곡물의 고소한 맛과 부드러운 치킨, 산뜻한 채소의 조합.</p>
+          </div>
+          <div class="menu-info">
+            <ul class="ingredient-list" aria-label="재료 구성 예시">
+              <li><span>BREAD · 빵</span> <strong>통곡물 빵 (가안)</strong></li>
+              <li><span>PROTEIN · 단백질</span> <strong>로스트 치킨 (가안)</strong></li>
+              <li><span>GREENS · 채소</span> <strong>토마토·루콜라 (가안)</strong></li>
+              <li><span>SAUCE · 소스</span> <strong>요거트 소스 (가안)</strong></li>
+            </ul>
+            <ul class="meal-details" aria-label="식사 구성 정보">
+              <li><span>제공량</span> <strong>미정</strong></li>
+              <li><span>단품 가격</span> <strong>미정</strong></li>
+              <li><span>음료·사이드 조합 및 추가 가격</span> <strong>미정</strong></li>
+              <li><span>영양성분·알레르기 정보</span> <strong>미확인</strong></li>
+            </ul>
+            <p class="menu-note">실제 판매 상품이 아닙니다. 레시피와 제공량, 가격, 영양 및 알레르기 정보는 확인 후 표기할 예정입니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="values" class="values-section" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">OUR APPROACH</p>
+          <h2 id="values-title">좋은 한 끼를 생각하는 방식</h2>
+        </div>
+        <div class="values-list">
+          <article class="value-card">
+            <h3>식재료를 고려한 제품 설계</h3>
+            <p>빵의 풍미와 식감, 다양한 단백질, 채소와 소스의 조화를 생각합니다.</p>
+          </article>
+          <article class="value-card">
+            <h3>식사 구성의 투명성</h3>
+            <p>메뉴별 재료, 제공량과 가격을 같은 기준으로 이해할 수 있는 경험을 지향합니다.</p>
+          </article>
+          <article class="value-card">
+            <h3>고객의 주체적인 선택</h3>
+            <p>단품과 필요한 조합을 살피고, 자신의 식사 기준에 맞게 선택할 수 있도록 돕고자 합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">MEALAYER(밀레이어) · THE OPEN MEAL</p>
+        <p>가상 브랜드 콘셉트 페이지입니다. 실제 주문·판매는 제공하지 않습니다.</p>
+      </div>
+      <p><a href="#top">맨 위로 이동 ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>
